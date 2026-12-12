@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShelfSync · Inventory across channels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1>ShelfSync</h1>
+        <p class="sub">Harbor &amp; Pine · one stock count, three marketplaces</p>
+      </div>
+    </div>
+    <div class="head-actions">
+      <span id="clock" class="mono muted">loading</span>
+      <button id="reconcile" class="btn ghost" type="button">Check drift</button>
+      <button id="sync" class="btn" type="button">Sync now</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpis" aria-label="Last 7 days">
+      <div class="kpi"><span class="label">Revenue · 7d</span><span class="value" id="k-rev">–</span></div>
+      <div class="kpi"><span class="label">Units sold · 7d</span><span class="value" id="k-units">–</span></div>
+      <div class="kpi"><span class="label">Orders · 7d</span><span class="value" id="k-orders">–</span></div>
+      <div class="kpi" id="k-conf-box"><span class="label">Open conflicts</span><span class="value" id="k-conf">–</span></div>
+      <div class="kpi"><span class="label">Job queue</span><span class="value" id="k-queue">–</span></div>
+    </section>
+
+    <section class="channels" id="channels" aria-label="Channels"></section>
+
+    <div class="grid">
+      <section class="panel stock">
+        <div class="panel-head">
+          <h2>Stock</h2>
+          <p class="hint">Available = on hand − reserved − buffer. Chips show the last number each channel received.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th><th class="num">On hand</th><th class="num">Reserved</th><th class="num">Buffer</th>
+                <th class="num">Available</th><th>Channels</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="stock"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="panel">
+          <div class="panel-head"><h2>Needs attention</h2></div>
+          <ul id="conflicts" class="conflicts"></ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Sales, last 14 days</h2></div>
+          <div id="chart" class="chart"></div>
+          <div id="split" class="split"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Latest orders</h2></div>
+          <ul id="orders" class="orders"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot mono muted">
+    Running against mock marketplaces. No real seller accounts are connected.
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
